@@ -425,8 +425,8 @@ function render(){
     `<div class="grid">${GIFTS.map(g=>{
       const r=isMoi?null:res[g.id]
       const lp=livePrices[g.id]
-      const dp=lp||g.price
       const isSale=lp&&parseP(lp)<parseP(g.price)
+      const dp=isSale?lp:g.price
       return `<article class="card${r?' res':''}">
         ${r?'<div class="ribbon" aria-hidden="true">Réservé</div>':''}
         ${g.fav?'<div class="fav-badge" aria-label="Coup de cœur">❤️‍🔥</div>':''}
