@@ -436,7 +436,8 @@ function render(){
         <div class="dtl">${g.dtl}</div>
         <div class="price">${dp}${isSale?`<s class="orig-price">${g.price}</s><span class="promo-tag">Promo</span>`:''}</div>
         <a class="lnk" href="${g.url}" target="_blank" rel="noopener noreferrer">Voir chez ${g.shop} <span class="lnk-arr">↗</span></a>
-        ${r
+        ${isMoi?''
+          :r
           ?`<div class="rby">Déjà réservé${myTokens[g.id]?`<button class="btn-unres" onclick="cancel_('${g.id}')">Annuler</button>`:''}</div>`
           :`<button class="btn-r" onclick="open_('${g.id}')">Je l'offre</button>`
         }
