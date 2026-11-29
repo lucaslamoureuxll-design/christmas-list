@@ -219,6 +219,20 @@
       border-radius:50%;animation:spin .8s linear infinite;margin-bottom:1rem}
     @keyframes spin{to{transform:rotate(360deg)}}
 
+    /* Prix barré promo */
+    .orig-price{
+      font-size:.8rem;font-weight:600;color:var(--fg2);
+      text-decoration:line-through;margin-left:.5rem;opacity:.65;
+      vertical-align:middle
+    }
+    .promo-tag{
+      display:inline-block;margin-left:.4rem;
+      font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+      background:rgba(224,48,48,.18);color:#ff7060;
+      border:1px solid rgba(224,48,48,.35);border-radius:6px;
+      padding:.1rem .35rem;vertical-align:middle
+    }
+
     /* Fav flaming heart */
     .fav-badge{
       position:absolute;top:12px;left:12px;
@@ -391,7 +405,8 @@ const GIFTS = [
   }
 })()
 
-let res={}, cur=null, mode='reserve'
+let res={}, cur=null, mode='reserve', livePrices={}
+function parseP(s){return parseFloat((s||'').replace(',','.').replace(/[€\s]/g,''))||0}
 let myTokens={}
 try{myTokens=JSON.parse(localStorage.getItem('xmas_tokens')||'{}')}catch(e){}
 const isMoi=new URLSearchParams(location.search).has('moi')
@@ -409,6 +424,9 @@ function render(){
   document.getElementById('app').innerHTML=
     `<div class="grid">${GIFTS.map(g=>{
       const r=isMoi?null:res[g.id]
+      const lp=livePrices[g.id]
+      const dp=lp||g.price
+      const isSale=lp&&parseP(lp)<parseP(g.price)
       return `<article class="card${r?' res':''}">
         ${r?'<div class="ribbon" aria-hidden="true">Réservé</div>':''}
         ${g.fav?'<div class="fav-badge" aria-label="Coup de cœur">❤️‍🔥</div>':''}
@@ -416,7 +434,7 @@ function render(){
         <div class="cat">${g.cat}</div>
         <div class="name">${g.name}</div>
         <div class="dtl">${g.dtl}</div>
-        <div class="price">${g.price}</div>
+        <div class="price">${dp}${isSale?`<s class="orig-price">${g.price}</s><span class="promo-tag">Promo</span>`:''}</div>
         <a class="lnk" href="${g.url}" target="_blank" rel="noopener noreferrer">Voir chez ${g.shop} <span class="lnk-arr">↗</span></a>
         ${r
           ?`<div class="rby">Déjà réservé${myTokens[g.id]?`<button class="btn-unres" onclick="cancel_('${g.id}')">Annuler</button>`:''}</div>`
@@ -429,6 +447,20 @@ function render(){
 async function load(){
   try{const r=await fetch('/api/reservations');res=await r.json()}catch(e){}
   render()
+  fetchPrices()
+}
+
+async function fetchPrices(){
+  try{
+    const r=await fetch('/api/prices')
+    if(!r.ok)return
+    const data=await r.json()
+    let changed=false
+    for(const[id,price]of Object.entries(data)){
+      if(price&&livePrices[id]!==price){livePrices[id]=price;changed=true}
+    }
+    if(changed)render()
+  }catch(e){}
 }
 
 function open_(id){
