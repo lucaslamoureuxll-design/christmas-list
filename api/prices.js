@@ -1,6 +1,6 @@
 const { kv } = require('@vercel/kv')
 
-const CACHE_KEY = 'prices_v1'
+const CACHE_KEY = 'prices_v2'
 const CACHE_TTL = 7200 // 2h
 
 // Shopify stores only — Zara/Bershka bloquent le scraping serveur
