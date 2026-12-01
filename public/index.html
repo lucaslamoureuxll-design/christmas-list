@@ -145,6 +145,17 @@
       transition:transform .3s cubic-bezier(.34,1.56,.64,1)
     }
     .card:not(.res):hover .prod-img{transform:scale(1.04)}
+    .prod-placeholder{
+      width:calc(100% + 2.8rem);height:210px;
+      margin:-1.4rem -1.4rem 1rem;flex-shrink:0;
+      background:linear-gradient(135deg,rgba(14,30,60,.8) 0%,rgba(30,15,50,.7) 100%);
+      display:flex;align-items:center;justify-content:center;
+      font-size:4.5rem;border-radius:0;user-select:none;
+      border-bottom:1px solid rgba(255,255,255,.06)
+    }
+    @media(max-width:540px){
+      .prod-placeholder{height:160px;width:calc(100% + 2rem);margin:-1rem -1rem .85rem}
+    }
     @media(max-width:540px){
       .prod-img{height:160px;width:calc(100% + 2rem);margin:-1rem -1rem .85rem}
     }
@@ -390,6 +401,8 @@ const GIFTS = [
   {id:'akimbo-lows',            name:'Akimbo Lows',                img:'https://www.vicinityclo.de/cdn/shop/files/Untitled-1_0075_Layer0copy3.jpg?v=1739264338',                                                       price:'99,99€',  origPrice:'134,99€', shop:'Vicinity',       url:'https://www.vicinityclo.de/products/akimbo-lows-serge-blues',                                           cat:'Chaussures',  dtl:'Taille 43', fav:true},
   {id:'pantalon-camo-beige',    name:'Pantalon Camo Beige',        img:'https://static.zara.net/assets/public/a6fe/c4ce/2a224aea8919/e46734810d1e/06917300021-p/06917300021-p.jpg?ts=1786375129205&w=560',              price:'22,99€',    shop:'Zara',           url:'https://www.zara.com/fr/fr/pantalon-coupe-ballon-imprime-abstrait-p06917300.html?v1=550292797',       cat:'Vêtement',    dtl:'Taille 40', fav:true},
   {id:'jean-camo-gris',         name:'Jean Camo Gris Beige',       img:'https://static.zara.net/assets/public/2830/b0c9/961b464c9636/a1119684cd6d/02005805806-p/02005805806-p.jpg?ts=1791283248414&w=560',              price:'39,95€',    shop:'Zara',           url:'https://www.zara.com/fr/fr/pantalon-coupe-decontractee-imprime-abstrait-p02005805.html?v1=568076212', cat:'Vêtement',    dtl:'Taille 40'},
+  {id:'jean-baggy-bershka-800', name:'Jean Super Baggy Fit',       img:'',                                                                                                                                                    price:'35,99€',    shop:'Bershka',        url:'https://www.bershka.com/fr/jeans-super-baggy-fit-c0p226926740.html?colorId=800',                        cat:'Vêtement',    dtl:'Taille 32 · Regular'},
+  {id:'jean-baggy-bershka-811', name:'Jean Super Baggy Fit',       img:'',                                                                                                                                                    price:'35,99€',    shop:'Bershka',        url:'https://www.bershka.com/fr/jeans-super-baggy-fit-c0p226926740.html?colorId=811',                        cat:'Vêtement',    dtl:'Taille 34 · Regular'},
 ]
 
 // Falling Santas + elves
@@ -430,7 +443,7 @@ function render(){
       return `<article class="card${r?' res':''}">
         ${r?'<div class="ribbon" aria-hidden="true">Réservé</div>':''}
         ${g.fav?'<div class="fav-badge" aria-label="Coup de cœur">❤️‍🔥</div>':''}
-        ${g.img?`<img class="prod-img" src="${g.img}" alt="${esc(g.name)}" loading="lazy">`:''}
+        ${g.img?`<img class="prod-img" src="${g.img}" alt="${esc(g.name)}" loading="lazy">`:`<div class="prod-placeholder">👖</div>`}
         <div class="cat">${g.cat}</div>
         <div class="name">${g.name}</div>
         <div class="dtl">${g.dtl}</div>
