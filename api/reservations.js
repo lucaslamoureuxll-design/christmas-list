@@ -1,6 +1,7 @@
 const { kv } = require('@vercel/kv')
 
 const GIFT_IDS = [
+  'jean-baggy-bershka-800', 'jean-baggy-bershka-811',
   'jogger-vicinity-black', 'bentley-navy-scuffers', 'ivory-denim-pepe',
   'darkblue-denim-pepe', 'pull-rond-bershka', 'pull-boxy-bershka',
   'pull-polo-rayures', 'pull-polo-brode',
