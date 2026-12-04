@@ -134,7 +134,8 @@
                  0 0 40px var(--sh-gold),
                  inset 0 1px 0 rgba(255,255,255,.2)
     }
-    .card.res{opacity:.42;filter:grayscale(60%)}
+    .card.res{opacity:.28;filter:grayscale(100%);pointer-events:none}
+    .card.res .btn-r,.card.res .btn-unres,.card.res .lnk{pointer-events:auto}
 
     /* Product image */
     .prod-img{
@@ -215,12 +216,13 @@
 
     /* Ribbon */
     .ribbon{
-      position:absolute;top:17px;right:-30px;
-      background:linear-gradient(135deg,var(--red),#b02020);
-      color:#fff;font-size:.6rem;font-weight:700;
-      padding:5px 44px;transform:rotate(45deg);
-      text-transform:uppercase;letter-spacing:.1em;
-      box-shadow:0 2px 10px rgba(0,0,0,.4)
+      position:absolute;top:20px;right:-28px;
+      background:linear-gradient(135deg,#c02020,#8a1010);
+      color:#fff;font-size:.65rem;font-weight:800;
+      padding:6px 48px;transform:rotate(45deg);
+      text-transform:uppercase;letter-spacing:.15em;
+      box-shadow:0 2px 12px rgba(0,0,0,.6);
+      z-index:10
     }
 
     /* Loading */
