@@ -6,7 +6,8 @@ const GIFT_IDS = [
   'darkblue-denim-pepe', 'pull-rond-bershka', 'pull-boxy-bershka',
   'pull-polo-rayures', 'pull-polo-brode',
   'knit-808', 'pull-rose-scuffers', 'pull-mariniere-scuffers',
-  'jogging-divinbydivin', 'akimbo-lows', 'pantalon-camo-beige', 'jean-camo-gris'
+  'jogging-divinbydivin', 'akimbo-lows', 'pantalon-camo-beige', 'jean-camo-gris',
+  'rhinoshield-clear-ip15p', 'cadre-acaza-60x91'
 ]
 
 module.exports = async function handler(req, res) {

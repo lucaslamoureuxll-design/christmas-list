@@ -405,6 +405,8 @@ const GIFTS = [
   {id:'akimbo-lows',            name:'Akimbo Lows',                img:'https://www.vicinityclo.de/cdn/shop/files/Untitled-1_0075_Layer0copy3.jpg?v=1739264338',                                                       price:'109€',      shop:'Vicinity',       url:'https://www.vicinityclo.de/products/akimbo-lows-serge-blues',                                           cat:'Chaussures',  dtl:'Taille 43', fav:true},
   {id:'pantalon-camo-beige',    name:'Pantalon Camo Beige',        img:'https://static.zara.net/assets/public/a6fe/c4ce/2a224aea8919/e46734810d1e/06917300021-p/06917300021-p.jpg?ts=1786375129205&w=560',              price:'22,99€',    shop:'Zara',           url:'https://www.zara.com/fr/fr/pantalon-coupe-ballon-imprime-abstrait-p06917300.html?v1=550292797',       cat:'Vêtement',    dtl:'Taille 40', fav:true},
   {id:'jean-camo-gris',         name:'Jean Camo Gris Beige',       img:'https://static.zara.net/assets/public/2830/b0c9/961b464c9636/a1119684cd6d/02005805806-p/02005805806-p.jpg?ts=1791283248414&w=560',              price:'39,95€',    shop:'Zara',           url:'https://www.zara.com/fr/fr/pantalon-coupe-decontractee-imprime-abstrait-p02005805.html?v1=568076212', cat:'Vêtement',    dtl:'Taille 40'},
+  {id:'rhinoshield-clear-ip15p', name:'Coque Clear RhinoShield',    img:null, placeholder:'📱',                                                                                                                                           price:'34,99€',    shop:'RhinoShield',    url:'https://rhinoshield.fr/products/clear/buy?identification=clear&device=iphone-15-plus&device_color=blue-d5dde0&product_line=8&spec=O7', cat:'Accessoire', dtl:'iPhone 15 Plus'},
+  {id:'cadre-acaza-60x91',       name:'Cadre Poster ACAZA 60×91.5', img:null, placeholder:'🖼️',                                                                                                                                           price:'18,99€',    shop:'Amazon',         url:'https://www.amazon.fr/ACAZA-Portrait-Paysage-Affiches-Posters/dp/B0854LTP7H/',                           cat:'Décoration',  dtl:'60 × 91.5 cm'},
 ]
 
 // Falling Santas + elves
@@ -445,7 +447,7 @@ function render(){
       return `<article class="card${r?' res':''}">
         ${r?'<div class="ribbon" aria-hidden="true">Réservé</div>':''}
         ${g.fav?'<div class="fav-badge" aria-label="Coup de cœur">❤️‍🔥</div>':''}
-        ${g.img?`<img class="prod-img" src="${g.img}" alt="${esc(g.name)}" loading="lazy">`:`<div class="prod-placeholder">👖</div>`}
+        ${g.img?`<img class="prod-img" src="${g.img}" alt="${esc(g.name)}" loading="lazy">`:`<div class="prod-placeholder">${g.placeholder||'🎁'}</div>`}
         <div class="cat">${g.cat}</div>
         <div class="name">${g.name}</div>
         <div class="dtl">${g.dtl}</div>
